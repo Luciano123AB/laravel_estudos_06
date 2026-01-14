@@ -145,10 +145,32 @@ class MainController extends Controller
         //         ]);
 
         //Atualizar (se existir) ou criar:
-        Product::updateOrCreate(
-            ["product_name" => "XAROPE"],
-            ["price" => 25]
-        );
+        // Product::updateOrCreate(
+        //     ["product_name" => "XAROPE"],
+        //     ["price" => 25]
+        // );
+
+        //DELETE - hard delete e o soft delete:
+        //hard delete:
+        // $product = Product::find(10);
+        // $product->delete();
+
+        //Se quiser limpar tudo da tabela:
+        // Product::truncate();
+
+        // Product::destroy(1);
+        // Product::destroy(1, 3, 5);
+        // Product::destroy([2, 4, 6]);
+
+        // Product::where("price", ">=", 70)->delete();
+
+        //soft delete:
+        // $product = Product::find(25);
+        // $product->delete();
+
+        //Recuperar produto com soft delete:
+        $product = Product::withTrashed()->find(25);
+        $product->restore();
     }
 
     private function showData($data) {
