@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class MainController extends Controller
@@ -81,21 +82,56 @@ class MainController extends Controller
         // $product = Product::findOrFail(120);
         // echo $product->product_name . " tem um preço de " . $product->price . "<br>";
 
-        $total_products = Product::count();
-        $product_max_price = Product::max("price");
-        $product_min_price = Product::min("price");
-        $product_avg_price = Product::avg("price");
-        $product_sum_price = Product::sum("price");
+        // $total_products = Product::count();
+        // $product_max_price = Product::max("price");
+        // $product_min_price = Product::min("price");
+        // $product_avg_price = Product::avg("price");
+        // $product_sum_price = Product::sum("price");
 
-        $results = [
-            "total_products" => $total_products,
-            "product_max_price" => $product_max_price,
-            "product_min_price" => $product_min_price,
-            "product_avg_price" => $product_avg_price,
-            "product_sum_price" => $product_sum_price
-        ];
+        // $results = [
+        //     "total_products" => $total_products,
+        //     "product_max_price" => $product_max_price,
+        //     "product_min_price" => $product_min_price,
+        //     "product_avg_price" => $product_avg_price,
+        //     "product_sum_price" => $product_sum_price
+        // ];
 
-        $this->showData($results);
+        // $this->showData($results);
+
+        //Inserir novo produto na tabela products:
+        //INSERT INTO products(product_name, price) VALUES("Novo Produto", 50):
+        // $new_product = new Product();
+        // $new_product->product_name = "Novo Produto";
+        // $new_product->price = 50;
+        // $new_product->save();
+
+        // Product::create([
+        //     "product_name" => "Novo Produto 02",
+        //     "price" => 60
+        // ]);
+
+        Product::insert([
+            [
+                "product_name" => "Produto 04",
+                "price" => 40,
+                "created_at" => Carbon::now(),
+                "updated_at" => Carbon::now()
+            ],
+
+            [
+                "product_name" => "Produto 05",
+                "price" => 50,
+                "created_at" => Carbon::now(),
+                "updated_at" => Carbon::now()
+            ],
+
+            [
+                "product_name" => "Produto 06",
+                "price" => 60,
+                "created_at" => Carbon::now(),
+                "updated_at" => Carbon::now()
+            ]
+        ]);
     }
 
     private function showData($data) {
