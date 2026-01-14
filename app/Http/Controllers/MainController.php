@@ -47,19 +47,55 @@ class MainController extends Controller
         //                         return [];
         //                     });
 
-        $product = Product::find(10);
-        echo $product->price; //Valor da DB.
-        echo "<br>";
+        // $product = Product::find(10);
+        // echo $product->price; //Valor da DB.
+        // echo "<br>";
 
-        $product->price = 200; //Definir um novo preço apenas no código (não na DB).
-        echo $product->price;
-        echo "<br>";
+        // $product->price = 200; //Definir um novo preço apenas no código (não na DB).
+        // echo $product->price;
+        // echo "<br>";
 
-        $product->refresh(); //Volta a recuperar o preço original da DB.
-        echo $product->price;
-        echo "<br>";
+        // $product->refresh(); //Volta a recuperar o preço original da DB.
+        // echo $product->price;
+        // echo "<br>";
 
         // $this->showData($results);
+
+        // $product = Product::find(10);
+        // echo $product->product_name . "<br>";
+
+        // $product = Product::where("price", ">=", 70)->first();
+        // echo $product->product_name . " tem um preço de " . $product->price . "<br>";
+
+        // $product = Product::firstWhere("price", ">=", 60);
+        // echo $product->product_name . " tem um preço de " . $product->price . "<br>";
+
+        // $product = Product::findOr(100, function() {
+        //     echo "Não foi encontrado o produto desejado!";
+        // });
+
+        // if ($product) {
+        //     echo $product->product_name . " tem um preço de " . $product->price . "<br>";
+        // }
+
+        // $product = Product::findOrFail(120);
+        // echo $product->product_name . " tem um preço de " . $product->price . "<br>";
+
+        $total_products = Product::count();
+        $product_max_price = Product::max("price");
+        $product_min_price = Product::min("price");
+        $product_avg_price = Product::avg("price");
+        $product_sum_price = Product::sum("price");
+
+        $results = [
+            "total_products" => $total_products,
+            "product_max_price" => $product_max_price,
+            "product_min_price" => $product_min_price,
+            "product_avg_price" => $product_avg_price,
+            "product_sum_price" => $product_sum_price
+        ];
+
+        $this->showData($results);
     }
 
     private function showData($data) {
