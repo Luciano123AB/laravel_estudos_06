@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Client;
 use App\Models\Phone;
+use App\Models\Product;
 use Illuminate\Http\Request;
 
 class MainController extends Controller
@@ -94,13 +95,39 @@ class MainController extends Controller
         // echo "Client: " . $client->client_name;
 
         //Outra forma é usando o método with():
-        echo "<br>";
+        // echo "<br>";
         
-        $phone02 = Phone::with("client")->find(10);
+        // $phone02 = Phone::with("client")->find(10);
+
+        // echo "<br>";
+        // echo "Telefone: " . $phone02->phone_number . "<br>";
+        // echo "Cliente: " . $phone02->client->client_name;
+    }
+
+    public function manyToMany() {
+
+        //Buscar um cliente e todos os produtos que ele comprou:
+        // $client01 = Client::find(1);
+        // $products = $client01->products;
+
+        // echo "Cliente: " . $client01->client_name . "<br>";
+        // echo "Produtos: <br>";
+
+        // foreach ($products as $product) {
+        //     echo $product->product_name . "<br>";
+        // }
+
+        //Agora vamos buscar todos os clientes que compraram um determinado produto:
+        $product01 = Product::find(1);
+        $clients = $product01->clients;
 
         echo "<br>";
-        echo "Telefone: " . $phone02->phone_number . "<br>";
-        echo "Cliente: " . $phone02->client->client_name;
+        echo "Produto: " . $product01->product_name . "<br>";
+        echo "Clientes: <br>";
+
+        foreach ($clients as $client) {
+            echo $client->client_name . "<br>";
+        }
     }
 
     private function showData($data) {
