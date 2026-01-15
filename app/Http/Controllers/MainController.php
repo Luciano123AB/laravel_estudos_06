@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Client;
+use App\Models\Phone;
 use Illuminate\Http\Request;
 
 class MainController extends Controller
@@ -70,17 +71,36 @@ class MainController extends Controller
         // }
 
         //Vamos buscar todos os clientes e os seus telefones:
-        $clients = Client::with("phones")->get();
+        // $clients = Client::with("phones")->get();
 
-        foreach ($clients as $client) {
-            echo "<br>";
-            echo "Cliente: " . $client->client_name . "<br>";
-            echo "Telefones: <br>";
+        // foreach ($clients as $client) {
+        //     echo "<br>";
+        //     echo "Cliente: " . $client->client_name . "<br>";
+        //     echo "Telefones: <br>";
 
-            foreach ($client->phones as $phone) {
-                echo $phone->phone_number . "<br>";
-            }
-        }
+        //     foreach ($client->phones as $phone) {
+        //         echo $phone->phone_number . "<br>";
+        //     }
+        // }
+    }
+
+    public function belongsTo() {
+
+        //Neste método vamos pegar no telefone e descobrir a que cliente pertence:
+        // $phone01 = Phone::find(10);
+        // $client = $phone01->client;
+
+        // echo "Telefone: " . $phone01->phone_number . "<br>";
+        // echo "Client: " . $client->client_name;
+
+        //Outra forma é usando o método with():
+        echo "<br>";
+        
+        $phone02 = Phone::with("client")->find(10);
+
+        echo "<br>";
+        echo "Telefone: " . $phone02->phone_number . "<br>";
+        echo "Cliente: " . $phone02->client->client_name;
     }
 
     private function showData($data) {
