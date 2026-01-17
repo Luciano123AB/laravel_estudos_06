@@ -130,7 +130,7 @@ class MainController extends Controller
         // }
     }
 
-    public function RunningQueries() {
+    public function runningQueries() {
 
         //Vamos buscar um cliente e os seus telefones, mas só queremos os telefones que começa por 8:
         // $client01 = Client::find(1);
@@ -155,19 +155,48 @@ class MainController extends Controller
         // }
 
         //Vão aparecer produtos repetidos. Para evitar isso, podemos usar o método distinct() e vamos ordernar os produtos por ordem alfabética do nome:
-        $client03 = Client::find(1);
-        $products = $client03->products()
-                             ->where("price", ">", 50)
-                             ->distinct()
-                             ->orderBy("product_name")
-                             ->get();
+        // $client03 = Client::find(1);
+        // $products = $client03->products()
+        //                      ->where("price", ">", 50)
+        //                      ->distinct()
+        //                      ->orderBy("product_name")
+        //                      ->get();
         
-        echo "Cliente: " . $client03->client_name . "<br>";
-        echo "Produtos: <br>";
+        // echo "Cliente: " . $client03->client_name . "<br>";
+        // echo "Produtos: <br>";
 
-        foreach ($products as $product) {
-            echo $product->product_name . " - " . $product->price . "<br>";
-        }
+        // foreach ($products as $product) {
+        //     echo $product->product_name . " - " . $product->price . "<br>";
+        // }
+    }
+
+    public function sameResults() {
+        //Vamos buscar os mesmos resultados, mas sem usar as relações
+        
+        //Vamos buscar um cliente e os seus telefones:
+        // $client01 = Client::find(1);
+        // $phones = Phone::where("client_id", $client01->id)->get();
+
+        // echo "Cliente: " . $client01->client_name . "<br>";
+        // echo "Telefones: <br>";
+
+        // foreach ($phones as $phone) {
+        //     echo $phone->phone_number . "<br>";
+        // }
+
+        //Vamos buscar todos os produtos que um cliente comprou:
+        // $client02 = Client::find(1);
+        // $products = Product::join("orders", "products.id", "=", "orders.product_id")
+        //                    ->where("orders.client_id", $client02->id)
+        //                    ->get();
+
+        // echo "<br>";
+        // echo "Cliente: " . $client02->client_name . "<br>";
+        // echo "Produtos: <br>";
+
+        // foreach ($products as $product) {
+        //     echo $product->product_name . " - " . $product->price . "<br>";
+        // }
     }
 
     private function showData($data) {
