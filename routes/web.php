@@ -11,3 +11,4 @@ Route::get("/belongs_to", [MainController::class, "belongsTo"]);
 Route::get("/many_to_many", [MainController::class, "manyToMany"]);
 Route::get("/queries", [MainController::class, "runningQueries"]);
 Route::get("/same_results", [MainController::class, "sameResults"]);
+Route::get("/collections", [MainController::class, "collections"]);
