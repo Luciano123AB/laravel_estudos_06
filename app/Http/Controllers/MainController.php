@@ -233,6 +233,26 @@ class MainController extends Controller
         $results = $clients01->diff($clients02)->toArray();
 
         $this->showData($results);
+
+        //INTERSECT:
+        $clients01 = Client::take(5)->get();
+        $clients02 = Client::where("id", ">", 3)->take(5)->get();
+        $results = $clients01->intersect($clients02)->toArray();
+
+        $this->showData($results);
+
+        echo "<hr>";
+
+        //MAKEHIDDEN:
+        $clients = Client::take(15)->get();
+        $clients->makeHidden([
+            "id",
+            "created_at",
+            "updated_at",
+            "deleted_at"
+        ]);
+
+        $this->showData($clients->toArray());
     }
 
     private function showData($data) {
