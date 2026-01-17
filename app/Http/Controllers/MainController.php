@@ -118,15 +118,55 @@ class MainController extends Controller
         // }
 
         //Agora vamos buscar todos os clientes que compraram um determinado produto:
-        $product01 = Product::find(1);
-        $clients = $product01->clients;
+        // $product01 = Product::find(1);
+        // $clients = $product01->clients;
 
-        echo "<br>";
-        echo "Produto: " . $product01->product_name . "<br>";
-        echo "Clientes: <br>";
+        // echo "<br>";
+        // echo "Produto: " . $product01->product_name . "<br>";
+        // echo "Clientes: <br>";
 
-        foreach ($clients as $client) {
-            echo $client->client_name . "<br>";
+        // foreach ($clients as $client) {
+        //     echo $client->client_name . "<br>";
+        // }
+    }
+
+    public function RunningQueries() {
+
+        //Vamos buscar um cliente e os seus telefones, mas só queremos os telefones que começa por 8:
+        // $client01 = Client::find(1);
+        // $phones = $client01->phones()->where("phone_number", "like", "8%")->get();
+
+        // echo "Client: " . $client01->client_name . "<br>";
+        // echo "Telefones: <br>";
+
+        // foreach ($phones as $phone) {
+        //     echo $phone->phone_number . "<br>";
+        // }
+
+        //Buscar todos os produtos que um cliente comprou, mas só queremos os produtos que custam mais de 50:
+        // $client02 = Client::find(1);
+        // $products = $client02->products()->where("price", ">", 50)->get();
+        
+        // echo "Cliente: " . $client02->client_name . "<br>";
+        // echo "Produtos: <br>";
+
+        // foreach ($products as $product) {
+        //     echo $product->product_name . " - " . $product->price . "<br>";
+        // }
+
+        //Vão aparecer produtos repetidos. Para evitar isso, podemos usar o método distinct() e vamos ordernar os produtos por ordem alfabética do nome:
+        $client03 = Client::find(1);
+        $products = $client03->products()
+                             ->where("price", ">", 50)
+                             ->distinct()
+                             ->orderBy("product_name")
+                             ->get();
+        
+        echo "Cliente: " . $client03->client_name . "<br>";
+        echo "Produtos: <br>";
+
+        foreach ($products as $product) {
+            echo $product->product_name . " - " . $product->price . "<br>";
         }
     }
 

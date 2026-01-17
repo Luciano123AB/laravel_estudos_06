@@ -9,3 +9,4 @@ Route::get("/one_to_one", [MainController::class, "oneToOne"]);
 Route::get("/one_to_many", [MainController::class, "oneToMany"]);
 Route::get("/belongs_to", [MainController::class, "belongsTo"]);
 Route::get("/many_to_many", [MainController::class, "manyToMany"]);
+Route::get("/queries", [MainController::class, "RunningQueries"]);
